@@ -71,3 +71,11 @@ Their code does not have to match this code line by line. It has to pass these c
 - [ ] A stage change notifies the reporter and people nearby, but not the person who made it
 - [ ] Live events use ShouldBroadcastNow, or a queue worker is running, so they actually arrive
 
+
+## Also in this component
+
+| File | What it is |
+| --- | --- |
+| `public/sw.js` | Service worker that shows browser push notifications |
+| `public/icons/dmeas-192.png` | Icon on push notifications |
+| `public/icons/dmeas-badge-96.png` | Small badge icon on push notifications |

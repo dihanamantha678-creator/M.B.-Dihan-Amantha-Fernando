@@ -1,0 +1,3134 @@
+/*
+| DMEAS custom styles.
+| Bootstrap, its icons and the Public Sans font are imported first,
+| so the rules below always win over Bootstrap's defaults.
+*/
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import '@fontsource-variable/public-sans';
+
+:root {
+    --dmeas-red: #b71c1c;
+    --dmeas-red-dark: #8e1414;
+    --dmeas-ink: #24150f;
+    --dmeas-muted: #6c5850; /* about 6.7:1 on white */
+    --dmeas-line: #ecdfd7;
+
+    /* Part 11 redesign: a deep ember-red shell with orange highlights. Danger keeps its own
+       bright red (--dmeas-red) and always comes with an icon and words, so it still stands out. */
+    --dmeas-brand: #771a0e;        /* side rail, top band, main buttons; white text on it is 10.8:1 */
+    --dmeas-brand-rgb: 119, 26, 14;
+    --dmeas-brand-dark: #5a130a;   /* hover */
+    --dmeas-brand-dark-rgb: 90, 19, 10;
+    --dmeas-brand-soft: #8c2616;   /* hover on the rail (a step lighter); white text on it is 8.7:1 */
+    --dmeas-accent: #ffd3ad;       /* apricot: the page you are on, highlights; ember text on it is 7.8:1 */
+    --dmeas-accent-rgb: 255, 211, 173;
+    --dmeas-accent-tint: #fdeee3;
+    --dmeas-orange: #c2410c;       /* "today" in charts, bars, focus rings; 5.2:1 on white */
+    --dmeas-orange-rgb: 194, 65, 12;
+    --dmeas-chart-day: #f4a978;    /* the other days in charts (bars only, never text) */
+    --dmeas-good: #1f7a5c;         /* still green where green means good: live, available */
+    --dmeas-peach-tint: #fdece2;
+    --dmeas-amber-tint: #fff1d6;
+    --dmeas-card-radius: 1.25rem;
+    --dmeas-card-shadow: 0 1px 2px rgba(var(--dmeas-brand-rgb), 0.05), 0 12px 32px -18px rgba(var(--dmeas-brand-rgb), 0.28);
+    --dmeas-safe: #1d6b47;
+    --dmeas-safe-tint: #e7f3ec;
+    --dmeas-alert-tint: #fdeceb;
+    --dmeas-unknown: #8a5a00;
+    --dmeas-unknown-tint: #fff4dc;
+
+    /* Public Sans: a typeface made for public-service websites. */
+    --bs-body-font-family: 'Public Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --bs-body-color: var(--dmeas-ink);
+    --bs-link-color: #a83a10; /* 6.4:1 on white */
+    --bs-link-color-rgb: 168, 58, 16;
+    --bs-link-hover-color: var(--dmeas-brand);
+    --bs-link-hover-color-rgb: 119, 26, 14;
+}
+
+/* A warm, light page background. Cards sit on it in white. */
+body {
+    min-height: 100vh;
+    background-color: #f9f2ed;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid #868e96; /* about 3.3:1 on white */
+}
+
+.card {
+    --bs-card-border-radius: var(--dmeas-card-radius);
+    --bs-card-inner-border-radius: calc(var(--dmeas-card-radius) - 1px);
+    --bs-card-border-color: rgba(var(--dmeas-brand-rgb), 0.08);
+    --bs-card-cap-bg: #fff;
+    box-shadow: var(--dmeas-card-shadow);
+}
+
+.stat-card .display-6 {
+    font-weight: 600;
+}
+
+/*
+| Form fields: Bootstrap's default border (#dee2e6) is only about 1.3:1 against white,
+| so it disappears on many laptop screens. WCAG 2.1 (1.4.11) asks for at least 3:1
+| for the edge of a field. #858f9e is about 3.3:1. Focus and error colours still win,
+| because Bootstrap's :focus and .is-invalid rules are more specific than these.
+*/
+.form-control,
+.form-select,
+.form-check-input {
+    border-color: #858f9e;
+}
+
+/* ---------- Civilian dashboard ---------- */
+
+.page-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* The one strong red button on the page: report an emergency. */
+.btn-report {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--dmeas-red);
+    --bs-btn-border-color: var(--dmeas-red);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--dmeas-red-dark);
+    --bs-btn-hover-border-color: var(--dmeas-red-dark);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--dmeas-red-dark);
+    --bs-btn-active-border-color: var(--dmeas-red-dark);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--dmeas-red);
+    --bs-btn-disabled-border-color: var(--dmeas-red);
+    --bs-btn-focus-shadow-rgb: 183, 28, 28;
+    --bs-btn-padding-y: 0.75rem;
+    --bs-btn-padding-x: 1.5rem;
+    --bs-btn-font-size: 1.05rem;
+    --bs-btn-font-weight: 700;
+}
+
+.report-action {
+    max-width: 18rem;
+}
+
+@media (max-width: 575.98px) {
+    .report-action,
+    .report-action .btn {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* "Am I safe?" panel. --tone and --tint change with the state. */
+.safety-status {
+    --tone: var(--dmeas-safe);
+    --tint: var(--dmeas-safe-tint);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem 1.25rem;
+    padding: 1.5rem;
+    border-radius: var(--dmeas-card-radius);
+    background-color: var(--tint);
+    box-shadow: var(--dmeas-card-shadow);
+    border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+}
+
+.safety-status.is-alert {
+    --tone: var(--dmeas-red);
+    --tint: var(--dmeas-alert-tint);
+    border: 2px solid var(--dmeas-red); /* on the warm page a soft edge isn't enough: danger gets a solid red frame */
+}
+
+.safety-status.is-unknown {
+    --tone: var(--dmeas-unknown);
+    --tint: var(--dmeas-unknown-tint);
+}
+
+.safety-icon {
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--tone);
+}
+
+.safety-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.375rem;
+}
+
+@media (min-width: 768px) {
+    .safety-title {
+        font-size: 1.625rem;
+    }
+}
+
+.nearby-list li {
+    padding: 0.25rem 0;
+}
+
+.nearby-distance {
+    color: var(--dmeas-muted);
+    font-variant-numeric: tabular-nums;
+    margin: 0 0.5rem;
+}
+
+.safety-advice {
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+}
+
+/* The only animation: the warning icon pulses three times when danger is near. */
+@media (prefers-reduced-motion: no-preference) {
+    .safety-status.is-alert .safety-icon {
+        animation: dmeas-pulse 1.6s ease-in-out 3;
+    }
+}
+
+@keyframes dmeas-pulse {
+    50% {
+        transform: scale(1.12);
+        opacity: 0.7;
+    }
+}
+
+/* White panels with big round corners and a soft shadow (Part 11). */
+.panel {
+    background-color: #fff;
+    border: 1px solid rgba(var(--dmeas-brand-rgb), 0.08);
+    border-radius: var(--dmeas-card-radius);
+    box-shadow: var(--dmeas-card-shadow);
+    padding: 1.5rem;
+}
+
+.panel-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+}
+
+/* Emergency numbers: big tap targets for phones. */
+.hotline {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 48px;
+    padding: 0.5rem 0.25rem;
+    color: var(--dmeas-ink);
+    text-decoration: none;
+    border-top: 1px solid var(--dmeas-line);
+}
+
+.hotline-list li:first-child .hotline {
+    border-top: 0;
+}
+
+.hotline:hover {
+    color: var(--dmeas-red);
+}
+
+.hotline:focus-visible,
+.place-actions a:focus-visible {
+    outline: 3px solid var(--dmeas-red);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+}
+
+.hotline-number {
+    min-width: 3.75rem;
+    font-size: 1.375rem;
+    font-weight: 800;
+    color: var(--dmeas-red);
+    font-variant-numeric: tabular-nums;
+}
+
+.hotline-name {
+    flex-grow: 1;
+}
+
+.hotline .bi {
+    color: var(--dmeas-muted);
+}
+
+/* Nearest shelter and hospital. */
+.place {
+    display: flex;
+    gap: 0.875rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--dmeas-line);
+}
+
+.panel-title + .place {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.place-icon {
+    font-size: 1.5rem;
+    color: var(--dmeas-muted);
+}
+
+.place-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.25rem;
+    font-weight: 600;
+}
+
+/* My reports: each one shows how far along the six stages it is. */
+.report {
+    padding: 1rem 0;
+    border-top: 1px solid var(--dmeas-line);
+}
+
+.report:first-child {
+    padding-top: 0.25rem;
+    border-top: 0;
+}
+
+.report-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    margin: 0.625rem 0 0.375rem;
+}
+
+.report-track span {
+    height: 6px;
+    border-radius: 3px;
+    background-color: var(--dmeas-line);
+}
+
+.report-track span.is-done {
+    background-color: var(--dmeas-safe);
+}
+
+/* Finished reports step back to grey, so the ones still open stand out. */
+.report.is-finished .report-track span.is-done {
+    background-color: #a3abb6;
+}
+
+.report-meta {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--dmeas-muted);
+}
+
+.report-rejected {
+    color: var(--dmeas-red);
+}
+
+/* ---------- Admin user management ---------- */
+
+.back-link {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.user-table th {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--dmeas-muted);
+    background-color: #fff;
+}
+
+.user-table > :not(caption) > * > *:first-child {
+    padding-left: 1.25rem;
+}
+
+.user-table > :not(caption) > * > *:last-child {
+    padding-right: 1.25rem;
+}
+
+/* Deactivated accounts fade back so active ones are easier to scan. */
+.user-table tr.is-deactivated td {
+    color: var(--dmeas-muted);
+}
+
+.form-note {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    background-color: #f3f4f6;
+    border-radius: 0.375rem;
+}
+
+/* ---------- Report form (C03) ---------- */
+
+.report-form fieldset.panel {
+    margin-bottom: 1rem;
+}
+
+/* Bootstrap floats legends; here they are plain section titles. */
+.report-form legend {
+    float: none;
+    padding: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+/* Disaster types as big tap targets: 2 across on a phone, 3 on wider screens. */
+.type-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+@media (min-width: 576px) {
+    .type-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.type-option {
+    position: relative;
+}
+
+/* The real radio stays in the page for keyboards and screen readers, just invisible. */
+.type-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.type-option label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 88px;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #fff;
+    border: 1px solid #858f9e;
+    border-radius: 0.875rem;
+}
+
+.type-option label .bi {
+    font-size: 1.625rem;
+    color: var(--dmeas-muted);
+}
+
+.type-option input:checked + label {
+    background-color: #f3f4f6;
+    border-color: var(--dmeas-ink);
+    box-shadow: inset 0 0 0 2px var(--dmeas-ink);
+}
+
+.type-option input:checked + label .bi {
+    color: var(--dmeas-ink);
+}
+
+.type-option input:focus-visible + label {
+    outline: 3px solid var(--dmeas-red);
+    outline-offset: 2px;
+}
+
+/* Severity 1 to 5 in one row, even on a 360 px phone. */
+.severity-scale {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.375rem;
+}
+
+.severity-scale .btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 0.25rem;
+    border-color: #858f9e;
+}
+
+.severity-number {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.severity-name {
+    font-size: 0.75rem;
+}
+
+/* ---------- Report page ---------- */
+
+.report-link {
+    font-weight: 600;
+    color: var(--dmeas-ink);
+    text-decoration: none;
+}
+
+.report-link:hover {
+    text-decoration: underline;
+}
+
+.incident-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.375rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.incident-facts dt {
+    font-weight: 600;
+    color: var(--dmeas-muted);
+}
+
+.incident-facts dd {
+    margin: 0;
+}
+
+/* Keep the reporter's line breaks, but still escape the text. */
+.incident-description {
+    margin: 0;
+    white-space: pre-line;
+}
+
+/* The history: a line with a dot for each change. */
+.history-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.history-list li {
+    position: relative;
+    padding: 0 0 1rem 1.25rem;
+    margin-left: 0.375rem;
+    border-left: 2px solid var(--dmeas-line);
+}
+
+.history-list li:last-child {
+    padding-bottom: 0;
+}
+
+.history-list li::before {
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    left: -7px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--dmeas-ink);
+    border-radius: 50%;
+}
+
+.history-meta {
+    font-size: 0.875rem;
+    color: var(--dmeas-muted);
+}
+
+/* A rough position: amber text, the same colour as "unknown" on the dashboard. */
+[data-gps-status].is-rough,
+.location-warning {
+    font-weight: 600;
+    color: var(--dmeas-unknown);
+}
+
+.location-warning {
+    font-size: 0.875rem;
+}
+
+/* ---------- Evidence (FR-14) ---------- */
+
+.legend-optional {
+    font-weight: 400;
+    color: var(--dmeas-muted);
+}
+
+/* Chosen files on the report form, before sending. */
+.media-preview {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    list-style: none;
+}
+
+.media-preview:empty {
+    display: none;
+}
+
+.media-preview li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.media-preview img,
+.media-preview .bi {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 0.375rem;
+}
+
+.media-preview img {
+    object-fit: cover;
+}
+
+.media-preview .bi {
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    background-color: #f3f4f6;
+}
+
+/* Saved files on the report page: 2 across on a phone, 3 on wider screens. */
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+@media (min-width: 768px) {
+    .evidence-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.evidence-grid img,
+.evidence-grid video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: #000;
+    border-radius: 0.375rem;
+}
+
+.evidence-grid a:focus-visible {
+    outline: 3px solid var(--dmeas-red);
+    outline-offset: 2px;
+}
+
+.evidence-meta {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--dmeas-muted);
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Verification queue (C04) ---------- */
+
+.queue-filters {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    align-items: end;
+}
+
+@media (min-width: 768px) {
+    .queue-filters {
+        grid-template-columns: 1fr 1fr auto;
+    }
+}
+
+.queue-filter-actions {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.queue-item + .queue-item {
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--dmeas-line);
+}
+
+.queue-description {
+    margin: 0.375rem 0 0.25rem;
+}
+
+/* The decision panel stands out from the information panels around it. */
+.decision-panel {
+    border: 2px solid var(--dmeas-ink);
+}
+
+/* ---------- Live updates (Part 5) ---------- */
+
+/* The live indicator in the top bar: a dot and a word. The word carries the meaning; the dot only repeats it. */
+.live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.75);
+    color: var(--dmeas-ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.live-status[hidden] {
+    display: none;
+}
+
+.live-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: #9aa5a0;
+    border-radius: 50%;
+}
+
+.live-status[data-state="connected"] .live-dot {
+    background-color: var(--dmeas-good);
+}
+
+.live-status[data-state="offline"] .live-dot {
+    background-color: transparent;
+    border: 1.5px solid var(--dmeas-muted);
+}
+
+/* Queue: new reports arrived, and reports another officer decided. */
+.queue-new-reports {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    background-color: #fff6db;
+    border: 1px solid #d9a92b;
+    border-radius: 0.5rem;
+}
+
+.queue-new-reports[hidden] {
+    display: none;
+}
+
+.queue-item.is-handled {
+    opacity: 0.6;
+}
+
+.queue-handled {
+    margin: 0.5rem 0 0;
+    font-weight: 600;
+    color: var(--dmeas-muted);
+}
+
+/* Report page: a short green ring around the progress panel when it changes. */
+.panel.just-updated {
+    animation: live-updated 2s ease-out;
+}
+
+@keyframes live-updated {
+    from {
+        box-shadow: 0 0 0 3px var(--dmeas-safe);
+    }
+
+    to {
+        box-shadow: 0 0 0 3px transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel.just-updated {
+        animation: none;
+    }
+}
+
+/* ---------- Response teams (Part 6.2) ---------- */
+
+/* Incident page: the teams sent, newest work first. */
+.team-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.team-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.team-row + .team-row {
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--dmeas-line);
+}
+
+.team-name {
+    font-weight: 600;
+    margin-right: 0.25rem;
+}
+
+.team-row.is-finished .team-name {
+    color: var(--dmeas-muted);
+}
+
+/* "Send a team": one line of facts under each team name. */
+.team-option + .team-option {
+    margin-top: 0.625rem;
+}
+
+.team-option-note {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--dmeas-muted);
+}
+
+/* Teams page */
+.team-summary {
+    margin-bottom: 1rem;
+}
+
+.team-job {
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--dmeas-unknown-tint);
+    border-radius: 0.375rem;
+}
+
+.team-location-form {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--dmeas-line);
+}
+
+.team-location-form summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Responder dashboard: one block per job. */
+.job + .job {
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--dmeas-line);
+}
+
+.job-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* ---------- Update the stage (Part 6.3) ---------- */
+
+.stage-option + .stage-option {
+    margin-top: 0.625rem;
+}
+
+/* Wide tables scroll sideways on small screens. They never need to scroll up and down:
+   without this, a 1 px overflow from a table's last border showed a useless vertical scrollbar. */
+.table-responsive {
+    overflow-y: hidden;
+}
+
+/* ---------- Admin: routing rules (Part 6.4) ---------- */
+
+/* Department names are long: keep the header row compact so the grid fits a laptop screen. */
+.routing-table thead th {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    min-width: 6.5rem;
+    vertical-align: bottom;
+}
+
+.routing-table .form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+}
+
+/* ---------- Alerts (Part 7) ---------- */
+
+/* The bell in the top bar: a round white button, 44 px, for phones too. */
+.nav-bell {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: var(--dmeas-card-shadow);
+    color: var(--dmeas-ink);
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.nav-bell:hover,
+.nav-bell:focus-visible {
+    color: var(--dmeas-brand);
+}
+
+.nav-bell:focus-visible {
+    outline: 2px solid var(--dmeas-brand);
+    outline-offset: 2px;
+}
+
+.nav-bell .badge {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    font-size: 0.6875rem;
+}
+
+/* The live bar at the top of every page. An alert is red; an update is quiet. */
+.live-alert {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 1rem;
+    border: 1px solid var(--dmeas-line);
+    background-color: #fff;
+}
+
+.live-alert[hidden] {
+    display: none;
+}
+
+.live-alert.is-alert {
+    border: 2px solid var(--dmeas-red);
+    background-color: var(--dmeas-alert-tint);
+}
+
+.live-alert.is-alert .bi {
+    color: var(--dmeas-red);
+}
+
+/* The Alerts page */
+.alert-item {
+    background-color: #fff;
+    border: 1px solid var(--dmeas-line);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+.alert-item + .alert-item {
+    margin-top: 0.75rem;
+}
+
+/* Unread: a thick left edge, so it is found by eye without relying on colour alone (there is also a "New" badge). */
+.alert-item.is-unread {
+    border-left: 6px solid var(--dmeas-ink);
+}
+
+.alert-item.is-alert.is-unread {
+    border-left-color: var(--dmeas-red);
+}
+
+.alert-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+}
+
+.alert-item.is-alert .alert-title .bi {
+    color: var(--dmeas-red);
+}
+
+.alert-place {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.alert-advice {
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--dmeas-unknown-tint);
+    border-radius: 0.375rem;
+}
+
+/* Alerts on this device (FR-30). "On" gets a green edge; the text stays the main signal. */
+.push-panel[data-push-state="on"] {
+    border-left: 6px solid #2e7d32;
+}
+
+.push-panel .push-text {
+    flex: 1 1 18rem;
+    max-width: 44rem;
+}
+
+/* ---------- Map (Part 8) ---------- */
+
+/* isolation keeps Leaflet's own layers (z-index up to 1000) below the menus of the page. */
+.dmeas-map {
+    position: relative;
+    isolation: isolate;
+    height: 65vh;
+    min-height: 420px;
+    border: 1px solid var(--dmeas-line);
+    border-radius: var(--dmeas-card-radius);
+    background-color: #e9ecef;
+}
+
+.dmeas-map:focus-visible {
+    outline: 3px solid var(--dmeas-ink);
+    outline-offset: 2px;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.875rem;
+}
+
+.map-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.map-swatch {
+    display: inline-block;
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.map-swatch.is-waiting {
+    background-color: #6c757d;
+}
+
+.map-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--dmeas-line);
+}
+
+.map-list li:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.map-list-text {
+    flex: 1 1 16rem;
+}
+
+.map-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dmeas-ink);
+    font-size: 1.5rem;
+    text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+}
+
+/* Shelters and hospitals: rounded squares with an icon (incidents are round dots). */
+.map-place {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.map-place.is-shelter {
+    background-color: #00796b;
+}
+
+.map-place.is-hospital {
+    background-color: #1565c0;
+}
+
+/* Response teams (FR-48): round with a truck. Navy when free, amber when busy. */
+.map-team {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 0.95rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.map-team.is-available {
+    background-color: #1a237e;
+}
+
+.map-team.is-busy {
+    background-color: #f9a825;
+    color: #212529;
+}
+
+.map-team.is-key {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.75rem;
+}
+
+/* A long list of teams scrolls inside its panel. */
+.map-list-scroll {
+    max-height: 28rem;
+    overflow-y: auto;
+}
+
+/* The filter bar above the map (FR-51). */
+.map-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.map-filters-label {
+    font-weight: 600;
+}
+
+.map-filters-count {
+    flex-basis: 100%;
+}
+
+@media (min-width: 992px) {
+    .map-filters-count {
+        flex-basis: auto;
+        margin-left: auto;
+    }
+}
+
+.map-filter-menu {
+    min-width: 15rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* Bootstrap floats a legend so it sits inside its box, not on the border: keep that. */
+.map-filter-legend {
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.map-filter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    cursor: pointer;
+}
+
+.map-filter-option .form-check-input {
+    flex: none;
+    margin: 0;
+}
+
+.map-filter-name {
+    flex: 1;
+}
+
+.map-filter-quick {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.25rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+/* The small copies used in the key and the lists. */
+.map-place.is-key {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+
+.map-route-key {
+    display: inline-block;
+    flex: none;
+    width: 1.75rem;
+    height: 4px;
+    border-radius: 3px;
+    background-color: rgba(106, 27, 154, 0.55); /* paler: a route ready for the next emergency */
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, 0.15);
+}
+
+/* A route an active emergency's alert area reaches: thicker and full colour, on the map too. */
+.map-route-key.is-in-use {
+    height: 7px;
+    background-color: #6a1b9a;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, 0.25);
+}
+
+.route-in-use-badge {
+    background-color: #6a1b9a;
+    color: #fff;
+    vertical-align: 0.1em;
+}
+
+.map-flag,
+.map-flag-key {
+    color: #6a1b9a;
+}
+
+.map-flag {
+    font-size: 1.4rem;
+    text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+}
+
+/* The report page's "Nearest evacuation route" line. */
+.incident-route {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.incident-route .bi {
+    color: #6a1b9a;
+}
+
+/* ---------- Announcements (Part 9, FR-61 and FR-62) ---------- */
+
+/* The title is the link: it reads as a heading, and underlines when pointed at. */
+.announcement-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.announcement-link:hover,
+.announcement-link:focus-visible {
+    text-decoration: underline;
+}
+
+.announcement .page-title .bi,
+.alert-item.is-announcement .alert-title .bi {
+    color: var(--dmeas-muted);
+}
+
+.announcement-body {
+    max-width: 44rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.announcement-form {
+    max-width: 44rem;
+}
+
+/* ---------- Message thread (Part 9, FR-60) ---------- */
+
+/* Oldest first. Once the thread is long it scrolls inside the panel, and opens at the newest message, at the bottom. */
+.thread {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 28rem;
+    margin: 0 0 1rem;
+    padding: 0 0.25rem 0 0;
+    overflow-y: auto;
+}
+
+.thread-message {
+    margin-right: 2.5rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--dmeas-line);
+    border-radius: 1rem;
+    background: #f5f6f8;
+}
+
+/* Your own messages sit on the right, so a quick look shows who said what. */
+.thread-message.is-mine {
+    margin-right: 0;
+    margin-left: 2.5rem;
+    border-color: #c9d9ee;
+    background: #eef4fb;
+}
+
+.thread-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 0.5rem;
+    align-items: baseline;
+    margin: 0 0 0.25rem;
+    font-size: 0.875rem;
+}
+
+.thread-time {
+    margin-left: auto;
+    color: var(--dmeas-muted);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
+
+.thread-body {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* A message that has just arrived on the open page (FR-63): the same short green ring as panels. */
+.thread-message.just-updated {
+    animation: live-updated 2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .thread-message.just-updated {
+        animation: none;
+    }
+}
+
+.thread-form-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .thread-message,
+    .thread-message.is-mine {
+        margin-right: 0;
+        margin-left: 0;
+    }
+}
+
+/* The maps on the admin forms for shelters, hospitals and routes (8.5). */
+.map-picker {
+    isolation: isolate; /* keeps Leaflet's layers under the navbar's dropdowns */
+    height: 360px;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--dmeas-card-radius);
+    cursor: crosshair;
+}
+
+/* Leaflet sets its own font; the map uses the app's font like every other page. */
+.dmeas-map.leaflet-container {
+    font-family: inherit;
+}
+
+.map-popup {
+    display: grid;
+    gap: 0.125rem;
+    font-size: 0.875rem;
+}
+
+/* ---------- Analytics (C10, FR-52 to FR-56) ----------
+   One series per chart, so one colour and no legend. Thin bars, rounded only at the data end
+   and square at the baseline; hairline gridlines; numbers and labels in the text colours,
+   never in the bar colour. Every chart has its numbers in a table under it as well. */
+.analytics {
+    --series-1: #257de0;
+    --chart-grid: #e6e6e6;
+    --chart-baseline: #c9c9c9;
+    --label-w: 11rem;
+    --value-w: 4.5rem;
+    --gap: 0.75rem;
+}
+
+@media (max-width: 575.98px) {
+    .analytics {
+        --label-w: 7.5rem;
+    }
+}
+
+.analytics-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+}
+
+/* Horizontal bars: name, then the bar with its number at the tip. */
+.bar-chart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.bar-chart.has-reference {
+    padding-top: 1.5rem;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: var(--label-w) 1fr;
+    column-gap: var(--gap);
+    align-items: center;
+}
+
+.bar-label {
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.bar-track {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.5rem;
+    border-left: 1px solid var(--chart-baseline);
+}
+
+/* The longest bar leaves room for its number. */
+.bar {
+    flex: none;
+    width: calc((100% - var(--value-w)) * var(--p));
+    height: 14px;
+    border-radius: 0 4px 4px 0;
+    background-color: var(--series-1);
+}
+
+.bar-value {
+    position: relative;
+    z-index: 2; /* above the dashed average line, so the line never crosses a number */
+    padding: 0 0.125rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    background-color: var(--bs-body-bg);
+}
+
+/* The average: a dashed line over the bars, with its name and number at the top. */
+.bar-reference {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--label-w) + var(--gap) + 1px + (100% - var(--label-w) - var(--gap) - 1px - var(--value-w)) * var(--at));
+    z-index: 1;
+    border-left: 1.5px dashed var(--bs-secondary-color);
+    pointer-events: none;
+}
+
+.bar-reference span {
+    position: absolute;
+    top: 0;
+    left: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color);
+    white-space: nowrap;
+}
+
+.bar-reference.is-right span {
+    left: auto;
+    right: 0.25rem;
+}
+
+/* Columns per month, with gridlines at whole numbers behind them. */
+.month-chart {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.month-grid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2.5rem; /* the month names */
+    height: 180px;
+}
+
+.month-tick {
+    position: absolute;
+    left: 2rem;
+    right: 0;
+    bottom: calc(var(--at) * 100%);
+    border-top: 1px solid var(--chart-grid);
+}
+
+.month-tick span {
+    position: absolute;
+    right: calc(100% + 0.375rem);
+    top: -0.55rem;
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color);
+    font-variant-numeric: tabular-nums;
+}
+
+.month-columns {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.month {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.month-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    height: 180px;
+}
+
+.month-bar {
+    width: min(24px, 70%);
+    height: calc(var(--p) * 100%);
+    border-radius: 4px 4px 0 0;
+    background-color: var(--series-1);
+}
+
+.month-value {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.month-label {
+    height: 2.5rem;
+    padding-top: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--bs-secondary-color);
+}
+
+.month-year {
+    display: block;
+    font-weight: 600;
+}
+
+.chart-numbers {
+    margin-top: 1rem;
+}
+
+.chart-numbers summary {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+/* Shared with another department (FR-64): on the report page and in the department's list. */
+.share-line .bi {
+    margin-right: .25rem;
+    color: var(--bs-secondary-color);
+}
+.queue-item .share-line {
+    font-size: .875rem;
+}
+.share-note {
+    font-style: italic;
+}
+
+/* ---------- Incident history (Part 10, FR-57) ---------- */
+
+/* The count and the two download buttons, above the table. */
+.history-results-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.25rem 1rem;
+}
+
+.history-table td {
+    font-size: 0.9375rem;
+}
+
+/* On a phone the table scrolls sideways: one line per cell keeps each row short. */
+@media (max-width: 767.98px) {
+    .history-table th,
+    .history-table td {
+        white-space: nowrap;
+    }
+}
+
+/* =====================================================================
+| Part 11: the new look. A deep ember-red side rail, a warm soft background, big
+| rounded cards, large numbers and small charts. Red stays for danger only
+| (severity, the alert bar, the Report button), so it is never lost.
+===================================================================== */
+
+/* ---------- Shell: side rail, top bar, page ---------- */
+
+.skip-link {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2000;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    color: var(--dmeas-brand);
+    font-weight: 600;
+}
+
+/* The menu. On phones and tablets it is Bootstrap's slide-out panel (offcanvas-lg). */
+.app-rail {
+    --bs-offcanvas-width: 17.5rem;
+    --bs-offcanvas-bg: var(--dmeas-brand);
+    --bs-offcanvas-color: #fff;
+}
+
+.app-rail-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1rem 0.875rem;
+    background-color: var(--dmeas-brand);
+    color: #fff;
+}
+
+.rail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.rail-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rail-brand:hover {
+    color: #fff;
+}
+
+.rail-logo {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.875rem;
+    background-color: var(--dmeas-accent);
+    color: var(--dmeas-brand);
+    font-size: 1.25rem;
+}
+
+.rail-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rail-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.625rem 0.875rem;
+    border: 0;
+    border-radius: 1rem;
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+}
+
+.rail-link .bi {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.rail-link:hover {
+    background-color: var(--dmeas-brand-soft);
+    color: #fff;
+}
+
+.rail-link:focus-visible,
+.rail-brand:focus-visible {
+    outline: 2px solid var(--dmeas-accent);
+    outline-offset: 2px;
+}
+
+/* The page you are on: an apricot pill with ember text (about 10.7:1). */
+.rail-link.active {
+    background-color: var(--dmeas-accent);
+    color: var(--dmeas-brand);
+    font-weight: 650;
+}
+
+.rail-link .badge {
+    margin-left: auto !important; /* overrides Bootstrap's ms-1, which live.js also adds */
+}
+
+.rail-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* 992 px and wider: a slim rail that stays on the left, icons with a short word under each. */
+@media (min-width: 992px) {
+    .app-rail {
+        position: fixed;
+        top: 0.75rem;
+        bottom: 0.75rem;
+        left: 0.75rem;
+        z-index: 1030;
+        width: 6rem;
+    }
+
+    .app-rail-inner {
+        padding: 1rem 0.375rem;
+        border-radius: 1.75rem;
+        overflow-y: auto;
+        scrollbar-width: none;
+        box-shadow: 0 18px 40px -24px rgba(var(--dmeas-brand-dark-rgb), 0.7);
+    }
+
+    .rail-top {
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .rail-brand {
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size: 0.75rem;
+    }
+
+    .rail-link {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.5rem 0.125rem;
+        border-radius: 1.125rem;
+        font-size: 0.75rem;
+        line-height: 1.15;
+        text-align: center;
+    }
+
+    .rail-link .badge {
+        position: absolute;
+        top: 0.25rem;
+        right: 0.75rem;
+        margin: 0 !important;
+        font-size: 0.625rem;
+    }
+
+    .app-main {
+        margin-left: 7.5rem;
+    }
+}
+
+.app-topbar,
+.app-content {
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+.app-topbar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+}
+
+.app-content {
+    padding: 0.5rem 1rem 2.5rem;
+}
+
+.app-content:focus {
+    outline: none;
+}
+
+@media (min-width: 992px) {
+    .app-topbar {
+        padding: 1rem 2rem 0.5rem 1.25rem;
+    }
+
+    .app-content {
+        padding: 0.75rem 2rem 3rem 1.25rem;
+    }
+}
+
+.topbar-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 0.875rem;
+    background-color: #fff;
+    box-shadow: var(--dmeas-card-shadow);
+    color: var(--dmeas-ink);
+    font-size: 1.5rem;
+}
+
+.topbar-brand {
+    color: var(--dmeas-ink);
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.topbar-brand .bi {
+    color: var(--dmeas-brand);
+}
+
+.topbar-date {
+    margin: 0;
+    color: var(--dmeas-muted);
+    font-weight: 500;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+/* The person's menu: a round picture with their initials, their name and role. */
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding: 0.25rem 0.875rem 0.25rem 0.25rem;
+    border: 0;
+    border-radius: 999px;
+    background-color: #fff;
+    box-shadow: var(--dmeas-card-shadow);
+    color: var(--dmeas-ink);
+    text-align: left;
+}
+
+.user-chip:focus-visible {
+    outline: 2px solid var(--dmeas-brand);
+    outline-offset: 2px;
+}
+
+.user-avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: var(--dmeas-accent);
+    color: var(--dmeas-brand);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.user-chip-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+/* A long name, such as "Iman Abishek (FRS Department Officer)", ends in "..."; the full name is in the menu. */
+.nav-user-name {
+    max-width: 12rem;
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-chip-role {
+    color: var(--dmeas-muted);
+    font-size: 0.75rem;
+}
+
+@media (max-width: 767.98px) {
+    .user-chip {
+        padding-right: 0.5rem;
+    }
+
+    .user-chip-text {
+        display: none;
+    }
+
+    /* On a phone the top bar keeps the dot and the word, without the box around them. */
+    .live-status {
+        padding: 0.25rem;
+        background-color: transparent;
+    }
+}
+
+/* Small phones: everything in the top bar still fits on one line at 360 px. */
+@media (max-width: 575.98px) {
+    .app-topbar,
+    .topbar-actions {
+        gap: 0.375rem;
+    }
+
+    .user-chip {
+        padding: 0.25rem;
+    }
+
+    .user-chip.dropdown-toggle::after {
+        display: none; /* the round picture is the button; the arrow does not fit */
+    }
+
+    .live-status {
+        font-size: 0.75rem;
+    }
+}
+
+/* ---------- Bootstrap parts in the new colours ---------- */
+
+.btn {
+    --bs-btn-border-radius: 0.875rem;
+    --bs-btn-font-weight: 550;
+}
+
+.btn-sm {
+    --bs-btn-border-radius: 0.625rem;
+}
+
+.btn-lg {
+    --bs-btn-border-radius: 1rem;
+}
+
+.btn-dark {
+    --bs-btn-bg: var(--dmeas-brand);
+    --bs-btn-border-color: var(--dmeas-brand);
+    --bs-btn-hover-bg: var(--dmeas-brand-dark);
+    --bs-btn-hover-border-color: var(--dmeas-brand-dark);
+    --bs-btn-active-bg: var(--dmeas-brand-dark);
+    --bs-btn-active-border-color: var(--dmeas-brand-dark);
+    --bs-btn-disabled-bg: var(--dmeas-brand);
+    --bs-btn-disabled-border-color: var(--dmeas-brand);
+    --bs-btn-focus-shadow-rgb: 18, 55, 47;
+}
+
+.btn-outline-dark {
+    --bs-btn-color: var(--dmeas-brand);
+    --bs-btn-border-color: rgba(var(--dmeas-brand-rgb), 0.45);
+    --bs-btn-hover-bg: var(--dmeas-brand);
+    --bs-btn-hover-border-color: var(--dmeas-brand);
+    --bs-btn-active-bg: var(--dmeas-brand-dark);
+    --bs-btn-active-border-color: var(--dmeas-brand-dark);
+    --bs-btn-focus-shadow-rgb: 18, 55, 47;
+}
+
+/* The apricot button and the outline button on the dark band. */
+.btn-accent {
+    --bs-btn-color: var(--dmeas-brand);
+    --bs-btn-bg: var(--dmeas-accent);
+    --bs-btn-border-color: var(--dmeas-accent);
+    --bs-btn-hover-color: var(--dmeas-brand);
+    --bs-btn-hover-bg: #ffc08f;
+    --bs-btn-hover-border-color: #ffc08f;
+    --bs-btn-active-color: var(--dmeas-brand);
+    --bs-btn-active-bg: #ffb279;
+    --bs-btn-active-border-color: #ffb279;
+    --bs-btn-focus-shadow-rgb: 255, 211, 173;
+}
+
+.btn-ghost-light {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: rgba(255, 255, 255, 0.06);
+    --bs-btn-border-color: rgba(255, 255, 255, 0.4);
+    --bs-btn-hover-color: var(--dmeas-brand);
+    --bs-btn-hover-bg: #fff;
+    --bs-btn-hover-border-color: #fff;
+    --bs-btn-active-color: var(--dmeas-brand);
+    --bs-btn-active-bg: #fbeee6;
+    --bs-btn-active-border-color: #fbeee6;
+    --bs-btn-focus-shadow-rgb: 255, 255, 255;
+}
+
+.text-bg-dark {
+    background-color: var(--dmeas-brand) !important;
+}
+
+.form-control,
+.form-select {
+    border-radius: 0.75rem;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--dmeas-orange);
+    box-shadow: 0 0 0 0.25rem rgba(var(--dmeas-orange-rgb), 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--dmeas-brand);
+    border-color: var(--dmeas-brand);
+}
+
+.dropdown-menu {
+    --bs-dropdown-border-radius: 1rem;
+    --bs-dropdown-border-color: rgba(var(--dmeas-brand-rgb), 0.1);
+    --bs-dropdown-link-active-bg: var(--dmeas-brand);
+    --bs-dropdown-padding-x: 0.375rem;
+    box-shadow: var(--dmeas-card-shadow);
+}
+
+.dropdown-item {
+    border-radius: 0.625rem;
+}
+
+.pagination {
+    --bs-pagination-color: #a83a10;
+    --bs-pagination-hover-color: var(--dmeas-brand);
+    --bs-pagination-active-bg: var(--dmeas-brand);
+    --bs-pagination-active-border-color: var(--dmeas-brand);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(var(--dmeas-orange-rgb), 0.25);
+}
+
+.nav-pills {
+    --bs-nav-pills-border-radius: 0.75rem;
+    --bs-nav-pills-link-active-bg: var(--dmeas-brand);
+}
+
+.progress {
+    --bs-progress-bar-bg: var(--dmeas-orange);
+    --bs-progress-border-radius: 999px;
+}
+
+.alert {
+    --bs-alert-border-radius: 1rem;
+}
+
+/* ---------- Dashboards ---------- */
+
+/* The dark ember band at the top of each dashboard, with an orange glow: the one bold thing on the page. */
+.hero {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-bottom: 1.5rem;
+    padding: 1.75rem;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background:
+        radial-gradient(120% 140% at 100% 0%, rgba(232, 89, 12, 0.5) 0%, rgba(232, 89, 12, 0) 55%),
+        linear-gradient(135deg, var(--dmeas-brand) 0%, #4b120a 100%);
+    color: #fff;
+    box-shadow: 0 24px 48px -30px rgba(var(--dmeas-brand-dark-rgb), 0.8);
+}
+
+@media (min-width: 768px) {
+    .hero {
+        padding: 2rem 2.25rem;
+    }
+}
+
+.hero-text {
+    flex: 1 1 22rem;
+    min-width: 0;
+    max-width: 46rem;
+}
+
+.hero-title {
+    margin: 0 0 0.5rem;
+    color: #fff;
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.hero-lead {
+    max-width: 40rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.0625rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+.hero .btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* On the dark red band a red button would almost vanish (2.3:1), so there it is white with red
+   words (6.6:1): still the one red call to action on the page. */
+.hero .btn-report {
+    --bs-btn-color: var(--dmeas-red);
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--dmeas-red);
+    --bs-btn-hover-border-color: #fff;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--dmeas-red-dark);
+    --bs-btn-active-border-color: #fff;
+}
+
+.hero .report-action .text-muted {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.hero-date,
+.hero-status {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 7rem;
+    min-height: 7rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1.25rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    text-align: center;
+}
+
+.hero-date-day {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.hero-date-month {
+    margin-top: 0.375rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8125rem;
+}
+
+@media (max-width: 575.98px) {
+    .hero-date {
+        display: none;
+    }
+}
+
+.hero-status-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8125rem;
+}
+
+.hero-status-value {
+    margin-top: 0.375rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 999px;
+    background-color: var(--dmeas-accent);
+    color: var(--dmeas-brand);
+    font-weight: 700;
+}
+
+.hero-status.is-busy .hero-status-value {
+    background-color: #ffe2b8;
+    color: #6b3a00;
+}
+
+/* A panel's title on the left, a button or a number on the right. */
+.panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.panel-head .panel-title {
+    margin-bottom: 0;
+}
+
+.panel-figure {
+    font-size: 1.5rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+.panel-figure span {
+    color: var(--dmeas-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* Number cards */
+.stat-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    height: 100%;
+    padding: 1.25rem 1.375rem;
+    border: 1px solid rgba(var(--dmeas-brand-rgb), 0.08);
+    border-radius: var(--dmeas-card-radius);
+    background-color: #fff;
+    box-shadow: var(--dmeas-card-shadow);
+}
+
+.stat-head {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--dmeas-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.stat-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.75rem;
+    background-color: var(--tile-tint, #f2ebe7);
+    color: var(--tile-ink, var(--dmeas-muted));
+    font-size: 1.0625rem;
+}
+
+.stat-icon.is-warning { --tile-tint: var(--dmeas-amber-tint); --tile-ink: #8a5300; }
+.stat-icon.is-danger { --tile-tint: #fbe4e2; --tile-ink: var(--dmeas-red); }
+.stat-icon.is-primary { --tile-tint: var(--dmeas-peach-tint); --tile-ink: #b3420e; }
+.stat-icon.is-success { --tile-tint: var(--dmeas-accent-tint); --tile-ink: var(--dmeas-good); }
+.stat-icon.is-secondary { --tile-tint: #f2ebe7; --tile-ink: var(--dmeas-muted); }
+
+.stat-value {
+    color: var(--dmeas-ink);
+    font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.stat-note {
+    margin-top: auto;
+    color: var(--dmeas-muted);
+    font-size: 0.8125rem;
+}
+
+.stat-meter {
+    height: 0.375rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: #f2e9e5;
+}
+
+.stat-meter span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--dmeas-orange);
+}
+
+/* The last 7 days: one rounded bar per day, the number above it, today in deep orange. */
+.week-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.5rem;
+    align-items: end;
+    height: 13rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.week-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    height: 100%;
+}
+
+.week-value {
+    padding: 0.125rem 0.5rem;
+    color: var(--dmeas-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.week-day.is-today .week-value {
+    border-radius: 999px;
+    background-color: var(--dmeas-brand);
+    color: #fff;
+}
+
+.week-track {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    width: min(2.75rem, 100%);
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: #f2e9e5;
+}
+
+.week-bar {
+    width: 100%;
+    border-radius: 999px;
+    background-color: var(--dmeas-chart-day);
+}
+
+.week-day.is-today .week-bar {
+    background-color: var(--dmeas-orange);
+}
+
+.week-label {
+    color: var(--dmeas-muted);
+    font-size: 0.8125rem;
+}
+
+.week-day.is-today .week-label {
+    color: var(--dmeas-ink);
+    font-weight: 650;
+}
+
+/* A name, a count and a thin bar: open incidents by stage, users by role. One colour; the number says it. */
+.meter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.meter-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.375rem 0.75rem;
+    align-items: baseline;
+}
+
+.meter-name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.meter-count {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.meter-track {
+    grid-column: 1 / -1;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: #f2e9e5;
+}
+
+.meter-bar {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--dmeas-orange);
+}
+
+/* Short lists with a round icon or initials: latest alerts, recent activity. */
+.feed {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.feed-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--dmeas-line);
+}
+
+.feed-item:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.feed-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: var(--dmeas-accent-tint);
+    color: var(--dmeas-orange);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.feed-icon .bi {
+    font-size: 1rem;
+}
+
+.feed-icon.is-alert {
+    background-color: #fbe4e2;
+    color: var(--dmeas-red);
+}
+
+.feed-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.feed-title {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.feed-body {
+    margin: 0.125rem 0 0;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.feed-meta {
+    margin: 0.125rem 0 0;
+    color: var(--dmeas-muted);
+    font-size: 0.8125rem;
+}
+
+/* Admin tools: coloured tiles, like the saved items in the example. */
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tool-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    min-height: 9rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background-color: var(--tile-tint, #f2ebe7);
+    color: var(--dmeas-ink);
+    text-decoration: none;
+}
+
+.tool-tile:hover {
+    color: var(--dmeas-ink);
+    box-shadow: inset 0 0 0 2px rgba(var(--dmeas-brand-rgb), 0.25);
+}
+
+.tool-tile:focus-visible {
+    outline: 2px solid var(--dmeas-brand);
+    outline-offset: 2px;
+}
+
+.tool-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.25rem;
+    border-radius: 0.875rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: var(--dmeas-brand);
+    font-size: 1.125rem;
+}
+
+.tool-name {
+    font-weight: 650;
+    line-height: 1.25;
+}
+
+.tool-desc {
+    color: var(--dmeas-muted);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+}
+
+.tool-tile.is-apricot { --tile-tint: #ffe1c7; }
+.tool-tile.is-rose { --tile-tint: #fbdcd6; }
+.tool-tile.is-peach { --tile-tint: #fde4d5; }
+.tool-tile.is-sand { --tile-tint: #f4e8da; }
+.tool-tile.is-butter { --tile-tint: #fdf0cf; }
+.tool-tile.is-blush { --tile-tint: #f8e1e6; }
+
+/* A responder's team: round initials for each member. */
+.member-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    width: 5rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.member-avatar {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: var(--dmeas-accent);
+    color: var(--dmeas-brand);
+    font-weight: 700;
+}
+
+/* Pages for visitors: the logo with the name, and a wider card. */
+.guest-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--dmeas-ink);
+    text-decoration: none;
+}
+
+.guest-brand:hover {
+    color: var(--dmeas-ink);
+}
+
+.welcome-hero {
+    align-items: flex-end;
+    min-height: 22rem;
+}
+
+.welcome-title {
+    font-size: clamp(1.875rem, 1.2rem + 2.4vw, 3rem);
+}
+
+/* =====================================================================
+| Part 11, step 2: frosted cards. Soft colour behind the page and nearly white,
+| slightly see-through cards on top, in ember red and orange.
+| Speed: there is no live blur (backdrop-filter) and no fixed page background.
+| Both made Chrome redraw large parts of the screen on every page change and
+| scroll step, which made moving between pages lag. The colour layer below sits
+| on its own graphics-card layer, so it is drawn once and never again.
+===================================================================== */
+
+/* The soft colour: five warm patches (apricot, coral, sand, orange), fixed behind everything. Plain gradients, no picture to download. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(42rem 34rem at 6% 4%, rgba(255, 190, 140, 0.6), transparent 70%),
+        radial-gradient(38rem 32rem at 94% 12%, rgba(240, 120, 96, 0.38), transparent 70%),
+        radial-gradient(30rem 26rem at 50% 45%, rgba(255, 226, 196, 0.6), transparent 70%),
+        radial-gradient(46rem 36rem at 74% 98%, rgba(var(--dmeas-orange-rgb), 0.22), transparent 70%),
+        radial-gradient(34rem 30rem at 18% 90%, rgba(255, 170, 110, 0.4), transparent 70%);
+    transform: translateZ(0); /* its own layer: scrolling moves the page over it without repainting it */
+}
+
+.panel,
+.stat-tile,
+.card,
+.alert-item {
+    --bs-card-bg: rgba(255, 255, 255, 0.86);
+    border-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.86);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--dmeas-card-shadow);
+}
+
+/* An announcement or alert inside a panel: a lighter layer, no second shadow. */
+.panel .alert-item {
+    background-color: rgba(255, 255, 255, 0.6);
+    box-shadow: none;
+}
+
+.nav-bell,
+.user-chip,
+.topbar-button,
+.live-status {
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.82);
+}
+
+/* Tables, card headers and the chart tracks let the frosted surface show through. */
+.table {
+    --bs-table-bg: transparent;
+}
+
+.card-header.bg-white {
+    background-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.week-track,
+.meter-track,
+.stat-meter {
+    background-color: rgba(var(--dmeas-brand-rgb), 0.07);
+}
+
+.feed-item,
+.queue-item + .queue-item {
+    border-color: rgba(var(--dmeas-brand-rgb), 0.1);
+}
+
+/* Solid white for people who ask for less see-through or more contrast, and no colour behind. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    .panel,
+    .stat-tile,
+    .card,
+    .alert-item,
+    .nav-bell,
+    .user-chip,
+    .topbar-button,
+    .live-status {
+        --bs-card-bg: #fff;
+        border-color: var(--dmeas-line);
+        background-color: #fff;
+    }
+
+    body::before {
+        display: none;
+    }
+}
+
+/* ---------- The ring in the top band ---------- */
+
+.hero-ring {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    width: 10rem;
+    margin: 0;
+    text-align: center;
+}
+
+.hero-ring svg {
+    width: 8.5rem;
+    height: 8.5rem;
+    transform: rotate(-90deg); /* the ring starts at the top, like a clock */
+}
+
+.hero-ring-track,
+.hero-ring-fill {
+    fill: none;
+    stroke-width: 10;
+}
+
+.hero-ring-track {
+    stroke: rgba(255, 255, 255, 0.14);
+}
+
+.hero-ring-fill {
+    stroke: var(--dmeas-accent);
+    stroke-linecap: round;
+}
+
+.hero-ring-value {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 8.5rem;
+}
+
+.hero-ring-number {
+    font-size: 1.875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.hero-ring-word {
+    margin-top: 0.25rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.75rem;
+}
+
+.hero-ring-caption-word {
+    display: none;
+}
+
+.hero-ring-caption {
+    margin-top: 0.5rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+}
+
+/* Phones: the live dot and word sit on the background without a box, so the top bar fits on one line. */
+@media (max-width: 767.98px) {
+    .live-status {
+        border-color: transparent;
+        background-color: transparent;
+    }
+}
+
+/* Phones: a smaller ring with its line beside it, so the band stays short. */
+@media (max-width: 575.98px) {
+    .hero-ring {
+        flex-direction: row;
+        gap: 0.875rem;
+        width: 100%;
+        text-align: left;
+    }
+
+    .hero-ring svg {
+        flex: none;
+        width: 5.5rem;
+        height: 5.5rem;
+    }
+
+    .hero-ring-value {
+        width: 5.5rem;
+        height: 5.5rem;
+    }
+
+    .hero-ring-word {
+        display: none;
+    }
+
+    .hero-ring-number {
+        font-size: 1.375rem;
+    }
+
+    .hero-ring-caption {
+        margin-top: 0;
+        font-size: 0.875rem;
+    }
+
+    .hero-ring-caption-word {
+        display: block;
+        color: #fff;
+        font-weight: 650;
+    }
+}
+
+/* =====================================================================
+| Part 11, step 3: the log-in pages. One rounded glass card split in two:
+| a picture of hill country in the rain on the left, the form on the right.
+===================================================================== */
+
+.auth-shell {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+.auth-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    width: 100%;
+    max-width: 72rem;
+    min-height: min(46rem, calc(100vh - 3rem));
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 2rem;
+    background-color: rgba(255, 255, 255, 0.86);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 40px 80px -40px rgba(var(--dmeas-brand-dark-rgb), 0.45);
+}
+
+/* ---------- The picture side ---------- */
+
+.auth-visual {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    margin: 0.625rem;
+    padding: 2.25rem;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background-color: var(--dmeas-brand);
+    color: #fff;
+}
+
+.auth-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 28% 50%; /* the flames and the trees, not the empty sky on the right */
+    transform-origin: 28% 60%;
+}
+
+/* The fire's light: a soft orange glow over the flames. */
+.auth-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background: radial-gradient(48% 34% at 24% 62%, rgba(255, 128, 48, 0.45), transparent 70%);
+    mix-blend-mode: screen;
+    opacity: 0.6;
+}
+
+/* Dark at the top for the logo and at the bottom for the messages. */
+.auth-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(12, 9, 7, 0.45) 0%, rgba(12, 9, 7, 0) 24%, rgba(12, 9, 7, 0) 42%, rgba(12, 9, 7, 0.9) 100%);
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.625rem;
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-brand:hover {
+    color: #fff;
+}
+
+.auth-brand:focus-visible {
+    outline: 2px solid var(--dmeas-accent);
+    outline-offset: 3px;
+}
+
+/* One message about what DMEAS does, at the bottom of the photo. */
+.auth-message {
+    max-width: 27rem;
+}
+
+.auth-message-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.875rem, 1.2rem + 1.8vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-wrap: balance;
+}
+
+.auth-message-text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+/* ---------- The form side ---------- */
+
+.auth-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 2.25rem;
+}
+
+.auth-form-inner {
+    width: 100%;
+    max-width: 26rem;
+}
+
+.auth-title {
+    margin: 0 0 0.375rem;
+    font-size: clamp(1.875rem, 1.5rem + 1vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.auth-lead {
+    margin-bottom: 1.75rem;
+    color: var(--dmeas-muted);
+}
+
+.auth-field {
+    margin-bottom: 1rem;
+}
+
+.auth-form .form-label {
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.field-wrap {
+    position: relative;
+}
+
+.field-icon {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    color: var(--dmeas-muted);
+    font-size: 1.0625rem;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.field-wrap:focus-within .field-icon {
+    color: var(--dmeas-orange);
+}
+
+.field-wrap .form-control {
+    min-height: 3.25rem;
+    padding-left: 2.875rem;
+    border-radius: 1rem;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.field-wrap .form-control.has-toggle {
+    padding-right: 3.25rem;
+}
+
+/* With the show-password button on the right, Bootstrap's red warning icon would sit under it. */
+.field-wrap .form-control.has-toggle.is-invalid {
+    background-image: none;
+}
+
+.field-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.375rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background-color: transparent;
+    color: var(--dmeas-muted);
+    font-size: 1.125rem;
+    transform: translateY(-50%);
+}
+
+.field-toggle:hover {
+    background-color: rgba(var(--dmeas-brand-rgb), 0.07);
+    color: var(--dmeas-brand);
+}
+
+.field-toggle:focus-visible {
+    outline: 2px solid var(--dmeas-brand);
+    outline-offset: 0;
+}
+
+.field-toggle[hidden] {
+    display: none;
+}
+
+.auth-form .form-select {
+    min-height: 3.25rem;
+    border-radius: 1rem;
+}
+
+.auth-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin: 0.25rem 0 1.5rem;
+    font-size: 0.9375rem;
+}
+
+/* The main button. While the form is sending, its words change to "Logging in..." (resources/js/app.js). */
+.btn-auth {
+    --bs-btn-border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+}
+
+.btn-auth.is-busy .bi-arrow-right {
+    display: none;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin: 1.75rem 0 1rem;
+    color: var(--dmeas-muted);
+    font-size: 0.875rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: rgba(var(--dmeas-brand-rgb), 0.15);
+}
+
+/* Emergency numbers in two columns, where the example had Google and Apple. */
+.hotline-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hotline-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid rgba(var(--dmeas-brand-rgb), 0.14);
+    border-radius: 1rem;
+    background-color: rgba(255, 255, 255, 0.72);
+    color: var(--dmeas-ink);
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.hotline-chip:hover {
+    border-color: var(--dmeas-red);
+    color: var(--dmeas-ink);
+}
+
+.hotline-chip:focus-visible {
+    outline: 2px solid var(--dmeas-brand);
+    outline-offset: 2px;
+}
+
+.hotline-chip-number {
+    color: var(--dmeas-red);
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.hotline-chip-name {
+    color: var(--dmeas-muted);
+    font-size: 0.8125rem;
+}
+
+.auth-switch {
+    margin: 1.5rem 0 0;
+    color: var(--dmeas-muted);
+    text-align: center;
+}
+
+.auth-switch a {
+    font-weight: 600;
+}
+
+/* A long form (register): the picture stays in view while the form scrolls past it. */
+@media (min-width: 992px) {
+    .auth-split.is-long .auth-visual {
+        position: sticky;
+        top: 2.125rem; /* the page's 1.5rem edge plus the picture's 0.625rem margin */
+        align-self: start;
+        height: calc(100vh - 4.25rem);
+    }
+}
+
+/* ---------- Narrower screens: the picture becomes a band above the form ---------- */
+
+@media (max-width: 991.98px) {
+    .auth-photo {
+        object-position: 30% 55%;
+    }
+
+    .auth-shell {
+        place-items: start center;
+        padding: 0.75rem;
+    }
+
+    .auth-split {
+        grid-template-columns: 1fr;
+        max-width: 36rem;
+        min-height: 0;
+        border-radius: 1.75rem;
+    }
+
+    .auth-visual {
+        min-height: 16rem;
+        margin: 0.5rem 0.5rem 0;
+        padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .auth-message-title {
+        font-size: 1.625rem;
+    }
+
+    .auth-form {
+        padding: 1.75rem 1.25rem 2rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .auth-visual {
+        min-height: 13.5rem;
+    }
+
+    .auth-message-text {
+        display: none; /* on a small phone the band keeps only the headline */
+    }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    .auth-split {
+        background-color: #fff;
+    }
+}

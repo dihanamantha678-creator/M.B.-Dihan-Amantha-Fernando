@@ -71,3 +71,9 @@ Their code does not have to match this code line by line. It has to pass these c
 - [ ] The profile page asks for the current password before changing it
 - [ ] Every form has @csrf and is validated on the server, not only in the browser
 
+
+## Also in this component
+
+| File | What it is |
+| --- | --- |
+| `public/images/login-wildfire.jpg` | Photo on the split-screen login page |
